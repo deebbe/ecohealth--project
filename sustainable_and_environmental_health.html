@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoHealth | Sustainable &amp; Environmental Health — Pollution &amp; Waste Management</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldDeep: '#064e3b',
+                        tealDeep: '#0f766e',
+                        sageBg: '#f4f7f5',
+                        mintAccent: '#10b981',
+                        limeMint: '#34d399',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Glassmorphism & custom utilities */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-card {
+            background: rgba(15, 23, 42, 0.78);
+        }
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 8px;
+            border-radius: 9999px;
+            background: #d1fae5;
+            outline: none;
+        }
+        .dark input[type="range"] {
+            background: #1e293b;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #059669;
+            cursor: pointer;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 8px rgba(6, 78, 59, 0.35);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Toast animation */
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-in {
+            animation: toastIn 0.28s ease-out forwards;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-sageBg text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-mintAccent selection:text-white">
+
+    <!-- ============================================================
+         1. STICKY NAVIGATION BAR
+    ============================================================= -->
+    <header class="sticky top-0 z-50 glass-card border-b border-emerald-900/10 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#overview" class="flex items-center gap-2.5 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emeraldDeep to-tealDeep text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-seedling text-lg text-limeMint"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-emeraldDeep dark:text-emerald-400 block">EcoHealth</span>
+                        <span class="hidden sm:block text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sustainable &amp; Environmental Health</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                    <a href="#overview" class="hover:text-tealDeep dark:hover:text-limeMint transition-colors">Overview</a>
+                    <a href="#dashboard" class="hover:text-tealDeep dark:hover:text-limeMint transition-colors">Pollution Data</a>
+                    <a href="#waste-guide" class="hover:text-tealDeep dark:hover:text-limeMint transition-colors">Waste Guide</a>
+                    <a href="#calculator" class="hover:text-tealDeep dark:hover:text-limeMint transition-colors">Calculator</a>
+                    <a href="#action-hub" class="hover:text-tealDeep dark:hover:text-limeMint transition-colors">Action Hub</a>
+                    <a href="#quiz" class="hover:text-tealDeep dark:hover:text-limeMint transition-colors">Quiz</a>
+                </nav>
+
+                <!-- Right Controls -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Dark/Light Mode Toggle -->
+                    <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+                        class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200/70 dark:border-slate-700 text-emeraldDeep dark:text-amber-300 flex items-center justify-center hover:bg-emerald-100 dark:hover:bg-slate-700 transition-colors">
+                        <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+
+                    <!-- Report Issue CTA -->
+                    <button onclick="openReportModal()" type="button"
+                        class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold shadow-sm transition-all">
+                        <i class="fa-solid fa-triangle-exclamation text-xs"></i>
+                        <span>Report Issue</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Open menu"
+                        class="lg:hidden w-10 h-10 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emeraldDeep dark:text-slate-100 flex items-center justify-center border border-emerald-200/70 dark:border-slate-700">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden border-t border-emerald-900/10 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-4 space-y-2 shadow-lg">
+            <a href="#overview" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50 dark:hover:bg-slate-800">Overview</a>
+            <a href="#dashboard" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50 dark:hover:bg-slate-800">Pollution Data</a>
+            <a href="#waste-guide" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50 dark:hover:bg-slate-800">Waste Guide</a>
+            <a href="#calculator" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50 dark:hover:bg-slate-800">Calculator</a>
+            <a href="#action-hub" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50 dark:hover:bg-slate-800">Action Hub</a>
+            <a href="#quiz" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-emerald-50 dark:hover:bg-slate-800">Quiz</a>
+            <button onclick="openReportModal(); toggleMobileMenu(false);" type="button"
+                class="w-full mt-2 px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation"></i> Report Issue
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ============================================================
+             2. HERO SECTION
+        ============================================================= -->
+        <section id="overview" class="relative overflow-hidden bg-gradient-to-br from-emeraldDeep via-[#085f4b] to-tealDeep text-white py-16 sm:py-24">
+            <!-- Decorative Glow Orbs -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-limeMint/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-32 -left-24 w-96 h-96 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-emerald-100 text-xs font-semibold tracking-wide mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-limeMint animate-pulse"></span>
+                        <span>Pollution &amp; Waste Management • Smart-City Eco Initiative (Mysuru Context)</span>
+                    </div>
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+                        Protecting Society Through <span class="text-limeMint">Sustainable &amp; Environmental Health</span>
+                    </h1>
+                    <p class="text-base sm:text-xl text-emerald-50/90 leading-relaxed mb-8 max-w-2xl">
+                        An evidence-based academic platform addressing air, water, and land pollution while empowering communities with smart source segregation, real-time analytics, and actionable waste reduction.
+                    </p>
+                    <div class="flex flex-wrap gap-3.5">
+                        <a href="#dashboard" class="px-6 py-3.5 rounded-xl bg-limeMint hover:bg-emerald-300 text-emeraldDeep font-bold shadow-lg shadow-emerald-950/30 transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line"></i> Explore Data Dashboard
+                        </a>
+                        <a href="#quiz" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold backdrop-blur-sm transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-award"></i> Take the Eco-Quiz
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Animated Hero Stat Counters -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+                    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-5">
+                        <div class="flex items-center justify-between text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                            <span>Global E-Waste</span>
+                            <i class="fa-solid fa-microchip text-amber-300"></i>
+                        </div>
+                        <p class="font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="counter" data-target="62" data-suffix="M">0</span></p>
+                        <p class="text-xs text-emerald-100/80 mt-1">Metric tonnes generated / yr</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-5">
+                        <div class="flex items-center justify-between text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                            <span>Plastic Recycled</span>
+                            <i class="fa-solid fa-recycle text-rose-300"></i>
+                        </div>
+                        <p class="font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="counter" data-target="9" data-suffix="%">0</span></p>
+                        <p class="text-xs text-emerald-100/80 mt-1">Only a fraction enters recycling</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-5">
+                        <div class="flex items-center justify-between text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                            <span>Air Quality Target</span>
+                            <i class="fa-solid fa-wind text-sky-300"></i>
+                        </div>
+                        <p class="font-display text-3xl sm:text-4xl font-extrabold text-white"><span class="counter" data-target="15" data-suffix=" µg">0</span></p>
+                        <p class="text-xs text-emerald-100/80 mt-1">WHO PM2.5 safe annual goal</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-5">
+                        <div class="flex items-center justify-between text-emerald-200 text-xs font-semibold uppercase tracking-wider mb-2">
+                            <span>Community Pledges</span>
+                            <i class="fa-solid fa-handshake-angle text-limeMint"></i>
+                        </div>
+                        <p class="font-display text-3xl sm:text-4xl font-extrabold text-white" id="heroPledgeStat">1,482</p>
+                        <p class="text-xs text-emerald-100/80 mt-1">Signed &amp; committed locally</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             3. POLLUTION ANALYTICS DASHBOARD (Chart.js)
+        ============================================================= -->
+        <section id="dashboard" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-tealDeep dark:text-limeMint">Analytics &amp; Evidence</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Pollution Analytics Dashboard</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2 max-w-2xl">Interactive visual breakdown of urban municipal waste streams, multi-year air &amp; water pollution trends, and diversion progress aligned with smart-city goals.</p>
+                </div>
+
+                <!-- Tab Switcher -->
+                <div class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-emerald-100/70 dark:bg-slate-900 border border-emerald-200/70 dark:border-slate-800 self-start">
+                    <button type="button" data-chart-tab="composition" onclick="switchChartTab('composition')"
+                        class="chart-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emeraldDeep text-white shadow-sm">
+                        <i class="fa-solid fa-chart-pie mr-1.5"></i> Waste Composition
+                    </button>
+                    <button type="button" data-chart-tab="trends" onclick="switchChartTab('trends')"
+                        class="chart-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-chart-line mr-1.5"></i> Air &amp; Water Trends
+                    </button>
+                    <button type="button" data-chart-tab="diversion" onclick="switchChartTab('diversion')"
+                        class="chart-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-chart-column mr-1.5"></i> Diversion Impact
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Chart + Sidebar Insights -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Chart Container -->
+                <div class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-8 border border-emerald-900/10 dark:border-slate-800 shadow-sm flex flex-col">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                        <div>
+                            <h3 id="chartTitle" class="font-display text-xl font-bold">Municipal Waste Composition (%)</h3>
+                            <p id="chartSubtitle" class="text-xs text-slate-500 dark:text-slate-400">Representative urban Indian smart-city waste profile (e.g., Mysuru Ward benchmark)</p>
+                        </div>
+                        <span id="chartBadge" class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emeraldDeep dark:text-emerald-300 text-xs font-semibold">Live Interactive</span>
+                    </div>
+                    <div class="relative flex-1 min-h-[300px] sm:min-h-[340px]">
+                        <canvas id="analyticsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Environmental Health Impact Callout Cards -->
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <div class="flex-1 rounded-3xl p-5 bg-white dark:bg-slate-900 border border-rose-200/70 dark:border-rose-900/40 shadow-sm">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-lungs"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Alert Level: High</span>
+                                <h4 class="font-display font-bold text-base">Respiratory Health</h4>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            PM2.5 and NO₂ from vehicle exhaust and open waste burning penetrate deep into lungs, driving asthma, COPD, and cardiovascular stress.
+                        </p>
+                    </div>
+
+                    <div class="flex-1 rounded-3xl p-5 bg-white dark:bg-slate-900 border border-amber-200/70 dark:border-amber-900/40 shadow-sm">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Alert Level: Moderate</span>
+                                <h4 class="font-display font-bold text-base">Groundwater Contamination</h4>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Unsegregated landfills and discarded batteries leach heavy metals and microplastics into soil, threatening urban lakes and aquifers.
+                        </p>
+                    </div>
+
+                    <div class="flex-1 rounded-3xl p-5 bg-white dark:bg-slate-900 border border-emerald-200/70 dark:border-emerald-900/40 shadow-sm">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-limeMint flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-limeMint">Positive Lever</span>
+                                <h4 class="font-display font-bold text-base">Methane Reduction</h4>
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Composting the 46% organic waste stream cuts landfill methane emissions by over half while producing nutrient-rich urban soil.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             4. SMART WASTE SEGREGATION GUIDE ("Where Does This Go?")
+        ============================================================= -->
+        <section id="waste-guide" class="py-16 sm:py-20 bg-emerald-50/70 dark:bg-slate-900/60 border-y border-emerald-900/10 dark:border-slate-800 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-tealDeep dark:text-limeMint">Mysuru Smart-City Standard</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Where Does This Go?</h2>
+                    <p class="text-slate-600 dark:text-slate-400 mt-2">Search or filter 12+ everyday items to verify exact bin color, disposal rules, and environmental impact.</p>
+                </div>
+
+                <!-- Search & Filter Bar -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-emerald-900/10 dark:border-slate-800 shadow-sm mb-8 flex flex-col xl:flex-row gap-4 items-center justify-between">
+                    <div class="relative w-full xl:w-80">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input id="wasteSearch" type="text" placeholder="Search items (e.g., battery, milk, medicine)..."
+                            class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-sageBg dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-mintAccent">
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 justify-center" id="wasteFilterPills">
+                        <button type="button" data-cat="All" class="waste-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-emeraldDeep text-white transition-all">All Items</button>
+                        <button type="button" data-cat="Wet/Organic" class="waste-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300 transition-all">
+                            <span class="inline-block w-2 h-2 rounded-full bg-emerald-600 mr-1.5"></span>Wet/Organic
+                        </button>
+                        <button type="button" data-cat="Dry/Recyclable" class="waste-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-300 transition-all">
+                            <span class="inline-block w-2 h-2 rounded-full bg-sky-600 mr-1.5"></span>Dry/Recyclable
+                        </button>
+                        <button type="button" data-cat="E-Waste" class="waste-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300 transition-all">
+                            <span class="inline-block w-2 h-2 rounded-full bg-purple-600 mr-1.5"></span>E-Waste
+                        </button>
+                        <button type="button" data-cat="Hazardous" class="waste-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300 transition-all">
+                            <span class="inline-block w-2 h-2 rounded-full bg-rose-600 mr-1.5"></span>Hazardous
+                        </button>
+                        <button type="button" data-cat="Medical/Sanitary" class="waste-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200 transition-all">
+                            <span class="inline-block w-2 h-2 rounded-full bg-slate-600 mr-1.5"></span>Medical/Sanitary
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grid of Waste Cards -->
+                <div id="wasteGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             5. INTERACTIVE WASTE & CARBON FOOTPRINT CALCULATOR
+        ============================================================= -->
+        <section id="calculator" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-tealDeep dark:text-limeMint">Interactive Tool</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Personal Waste &amp; CO₂e Calculator</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">Adjust your household habits below to see your estimated annual waste, carbon emissions, and trees needed to offset your impact.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Sliders Input Panel -->
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-emerald-900/10 dark:border-slate-800 shadow-sm space-y-6">
+                    <!-- Household Size -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calcHousehold" class="text-sm font-semibold">Household Size (People)</label>
+                            <span id="valHousehold" class="px-3 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emeraldDeep dark:text-limeMint text-sm font-bold">3 people</span>
+                        </div>
+                        <input id="calcHousehold" type="range" min="1" max="10" value="3" class="w-full">
+                    </div>
+
+                    <!-- Weekly Plastic -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calcPlastic" class="text-sm font-semibold">Weekly Single-Use Plastic Bags / Bottles</label>
+                            <span id="valPlastic" class="px-3 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emeraldDeep dark:text-limeMint text-sm font-bold">12 items</span>
+                        </div>
+                        <input id="calcPlastic" type="range" min="0" max="60" value="12" class="w-full">
+                    </div>
+
+                    <!-- Food Waste Level -->
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <label for="calcFood" class="text-sm font-semibold">Weekly Food Waste Level</label>
+                            <span id="valFood" class="px-3 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emeraldDeep dark:text-limeMint text-sm font-bold">Moderate</span>
+                        </div>
+                        <input id="calcFood" type="range" min="1" max="5" value="3" class="w-full">
+                        <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                            <span>Minimal / Composted</span>
+                            <span>High Landfill</span>
+                        </div>
+                    </div>
+
+                    <!-- E-Waste Habit -->
+                    <div>
+                        <label for="calcEwaste" class="block text-sm font-semibold mb-2">E-Waste Disposal Habit</label>
+                        <select id="calcEwaste" class="w-full px-4 py-3 rounded-xl bg-sageBg dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-mintAccent">
+                            <option value="recycle">Authorized E-Waste Drop-Off / Recycler (Best)</option>
+                            <option value="store" selected>Stored at Home Until Drive</option>
+                            <option value="trash">Mixed with Regular Household Trash (High Risk)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Output Panel -->
+                <div class="lg:col-span-5 rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-emeraldDeep to-tealDeep text-white shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-44 h-44 bg-limeMint/20 rounded-full blur-2xl pointer-events-none"></div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-200">Estimated Annual Impact</span>
+                        <div class="grid grid-cols-3 gap-3 mt-5">
+                            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 text-center">
+                                <p id="outWasteKg" class="font-display text-2xl sm:text-3xl font-extrabold text-white">540</p>
+                                <p class="text-[11px] text-emerald-100 mt-0.5">kg Waste / yr</p>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 text-center">
+                                <p id="outCo2" class="font-display text-2xl sm:text-3xl font-extrabold text-limeMint">412</p>
+                                <p class="text-[11px] text-emerald-100 mt-0.5">kg CO₂e / yr</p>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 text-center">
+                                <p id="outTrees" class="font-display text-2xl sm:text-3xl font-extrabold text-amber-300">20</p>
+                                <p class="text-[11px] text-emerald-100 mt-0.5">Trees Needed</p>
+                            </div>
+                        </div>
+                        <div class="mt-5 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold" id="outRatingBadge">
+                            <i class="fa-solid fa-seedling text-limeMint"></i> Moderate Eco-Footprint
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-black/20 rounded-2xl p-4 border border-white/10">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-limeMint mb-2">
+                            <i class="fa-solid fa-lightbulb mr-1"></i> Personalized Reduction Tips
+                        </h4>
+                        <ul id="outTips" class="space-y-1.5 text-xs sm:text-sm text-emerald-50">
+                            <!-- Populated dynamically -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             6. COMMUNITY ACTION HUB & ECO-PLEDGE WALL + REPORTS FEED
+        ============================================================= -->
+        <section id="action-hub" class="py-16 sm:py-20 bg-emerald-50/70 dark:bg-slate-900/60 border-y border-emerald-900/10 dark:border-slate-800 reveal">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Eco-Pledge Wall -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-emerald-900/10 dark:border-slate-800 shadow-sm flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-tealDeep dark:text-limeMint">Community Action Hub</span>
+                                <h3 class="font-display text-2xl font-extrabold mt-0.5">Sign the Eco-Pledge</h3>
+                            </div>
+                            <div class="text-right">
+                                <span id="pledgeTotalCount" class="font-display text-2xl font-extrabold text-emeraldDeep dark:text-limeMint block leading-none">1,482</span>
+                                <span class="text-[10px] font-semibold uppercase text-slate-500">Total Pledges</span>
+                            </div>
+                        </div>
+
+                        <form id="pledgeForm" class="space-y-3 mb-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-sageBg dark:bg-slate-800 border border-emerald-200/60 dark:border-slate-700 cursor-pointer text-xs font-semibold">
+                                    <input type="checkbox" name="commitment" value="Zero Single-Use Plastic" class="w-4 h-4 accent-emerald-600 rounded" checked>
+                                    Zero Single-Use Plastic
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-sageBg dark:bg-slate-800 border border-emerald-200/60 dark:border-slate-700 cursor-pointer text-xs font-semibold">
+                                    <input type="checkbox" name="commitment" value="Home Composting" class="w-4 h-4 accent-emerald-600 rounded">
+                                    Home Composting
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-sageBg dark:bg-slate-800 border border-emerald-200/60 dark:border-slate-700 cursor-pointer text-xs font-semibold">
+                                    <input type="checkbox" name="commitment" value="Proper E-Waste Drop-off" class="w-4 h-4 accent-emerald-600 rounded">
+                                    Proper E-Waste Drop-off
+                                </label>
+                                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-sageBg dark:bg-slate-800 border border-emerald-200/60 dark:border-slate-700 cursor-pointer text-xs font-semibold">
+                                    <input type="checkbox" name="commitment" value="Public Transit / Carpool" class="w-4 h-4 accent-emerald-600 rounded">
+                                    Public Transit / Carpool
+                                </label>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                                <input id="pledgeName" type="text" required placeholder="Enter your full name..."
+                                    class="flex-1 px-4 py-2.5 rounded-xl bg-sageBg dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-mintAccent">
+                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-tealDeep text-white text-sm font-bold transition-colors shadow-sm shrink-0">
+                                    <i class="fa-solid fa-signature mr-1.5"></i> Sign Pledge
+                                </button>
+                            </div>
+                        </form>
+
+                        <div class="mt-auto">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Recent Pledges (Saved Locally)</h4>
+                            <div id="pledgeFeed" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Community Reports Feed -->
+                    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-emerald-900/10 dark:border-slate-800 shadow-sm flex flex-col">
+                        <div class="flex items-center justify-between mb-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Civic Watch</span>
+                                <h3 class="font-display text-2xl font-extrabold mt-0.5">Recent Community Reports</h3>
+                            </div>
+                            <button onclick="openReportModal()" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-plus"></i> Log Issue
+                            </button>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-5">
+                            Live tracker for illegal dumping, open waste burning, or water discharge tickets submitted by citizens.
+                        </p>
+                        <div id="reportsFeed" class="space-y-3 flex-1 max-h-[300px] overflow-y-auto pr-1">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+             7. INTERACTIVE 5-QUESTION ECO-IQ QUIZ
+        ============================================================= -->
+        <section id="quiz" class="py-16 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-tealDeep dark:text-limeMint">Classroom Demo Ready</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Test Your Eco-IQ</h2>
+                <p class="text-slate-600 dark:text-slate-400 mt-2">A quick 5-question interactive quiz on pollution control and waste management.</p>
+            </div>
+
+            <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-emerald-900/10 dark:border-slate-800 shadow-lg">
+                <!-- Quiz Progress Header -->
+                <div id="quizHeader" class="mb-6">
+                    <div class="flex justify-between items-center text-xs font-bold text-slate-500 dark:text-slate-400 mb-2">
+                        <span id="quizStepLabel">Question 1 of 5</span>
+                        <span id="quizScoreLabel">Score: 0</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-emerald-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div id="quizProgressBar" class="h-full bg-gradient-to-r from-emeraldDeep to-mintAccent rounded-full transition-all duration-300" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Quiz Body -->
+                <div id="quizBody">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================================
+         8. ACADEMIC PROJECT FOOTER
+    ============================================================= -->
+    <footer class="bg-emeraldDeep text-emerald-100 py-12 border-t border-emerald-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8 pb-8 border-b border-emerald-800">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <i class="fa-solid fa-seedling text-limeMint text-xl"></i>
+                        <span class="font-display font-extrabold text-xl text-white">EcoHealth — Sustainable &amp; Environmental Health</span>
+                    </div>
+                    <p class="text-sm text-emerald-200/90">Core Theme: <strong class="text-white">Pollution &amp; Waste Management</strong></p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="flex flex-wrap gap-5 text-sm font-medium">
+                    <a href="#overview" class="hover:text-limeMint transition-colors">Overview</a>
+                    <a href="#dashboard" class="hover:text-limeMint transition-colors">Pollution Data</a>
+                    <a href="#waste-guide" class="hover:text-limeMint transition-colors">Waste Guide</a>
+                    <a href="#calculator" class="hover:text-limeMint transition-colors">Calculator</a>
+                    <a href="#action-hub" class="hover:text-limeMint transition-colors">Action Hub</a>
+                    <a href="#quiz" class="hover:text-limeMint transition-colors">Quiz</a>
+                </div>
+            </div>
+
+            <!-- UN SDG Alignment Badges -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pt-8">
+                <div class="flex flex-wrap gap-2.5">
+                    <span class="px-3 py-1.5 rounded-lg bg-[#4C9F38] text-white text-xs font-bold shadow-sm">SDG 3: Good Health</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-[#FD9D24] text-white text-xs font-bold shadow-sm">SDG 11: Sustainable Cities</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-[#BF8B2E] text-white text-xs font-bold shadow-sm">SDG 12: Responsible Consumption</span>
+                    <span class="px-3 py-1.5 rounded-lg bg-[#3F7E44] text-white text-xs font-bold shadow-sm">SDG 13: Climate Action</span>
+                </div>
+                <div class="text-xs font-semibold text-emerald-200/90 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-limeMint"></i>
+                    <span>Project Submission Ready &bull; 2026</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================
+         9. WORKING "REPORT POLLUTION / WASTE ISSUE" MODAL
+    ============================================================= -->
+    <div id="reportModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 border border-emerald-900/10 dark:border-slate-800 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display text-xl font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-rose-600"></i> Report Pollution / Waste Issue
+                </h3>
+                <button onclick="closeReportModal()" type="button" class="text-slate-400 hover:text-slate-700 dark:hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <form id="reportForm" class="space-y-4">
+                <div>
+                    <label for="repType" class="block text-xs font-bold uppercase text-slate-500 mb-1">Issue Type</label>
+                    <select id="repType" class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        <option value="Illegal Dumping">Illegal Dumping</option>
+                        <option value="Open Burning">Open Burning</option>
+                        <option value="Industrial Smoke">Industrial Smoke</option>
+                        <option value="Water Discharge">Water Discharge</option>
+                        <option value="E-Waste Pile">E-Waste Pile</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="repLocation" class="block text-xs font-bold uppercase text-slate-500 mb-1">Location (Ward / Street)</label>
+                    <input id="repLocation" type="text" required placeholder="e.g., Mysuru Ward 14 / Gokulam Main Rd"
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+                <div>
+                    <label for="repSeverity" class="block text-xs font-bold uppercase text-slate-500 mb-1">Severity Level</label>
+                    <select id="repSeverity" class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        <option value="Low">Low — Routine Cleanup</option>
+                        <option value="Moderate" selected>Moderate — Action Needed</option>
+                        <option value="High">High — Immediate Health Risk</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="repDesc" class="block text-xs font-bold uppercase text-slate-500 mb-1">Description</label>
+                    <textarea id="repDesc" rows="3" required placeholder="Describe the waste or pollution issue briefly..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-sageBg dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="button" onclick="closeReportModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-sm hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition-colors">Submit Ticket</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 dark:bg-emeraldDeep text-white text-sm font-semibold shadow-2xl border border-limeMint/40">
+        <i class="fa-solid fa-circle-check text-limeMint"></i>
+        <span id="toastMsg">Success!</span>
+    </div>
+
+    <!-- ============================================================
+         APPLICATION JAVASCRIPT
+    ============================================================= -->
+    <script>
+        /* ---------- Utility: Toast Notification ---------- */
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex', 'toast-in');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex', 'toast-in');
+            }, 3400);
+        }
+
+        /* ---------- 1. Dark / Light Mode Toggle ---------- */
+        const htmlEl = document.documentElement;
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+
+        // Declare chart state before applyTheme() runs to avoid Temporal Dead Zone ReferenceError
+        let analyticsChart = null;
+        let currentChartTab = 'composition';
+
+        function applyTheme(isDark) {
+            htmlEl.classList.toggle('dark', isDark);
+            if (isDark) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+            if (analyticsChart) {
+                renderAnalyticsChart(currentChartTab);
+            }
+        }
+
+        const savedTheme = (() => {
+            try {
+                return localStorage.getItem('ecohealth_theme');
+            } catch (e) {
+                return null;
+            }
+        })();
+        applyTheme(savedTheme === 'dark');
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = !htmlEl.classList.contains('dark');
+            try {
+                localStorage.setItem('ecohealth_theme', isDark ? 'dark' : 'light');
+            } catch (e) {
+                // Ignore storage quota or iframe sandbox errors
+            }
+            applyTheme(isDark);
+        });
+
+        /* ---------- Mobile Menu Toggle ---------- */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        function toggleMobileMenu(force) {
+            if (typeof force === 'boolean') {
+                mobileMenu.classList.toggle('hidden', !force);
+            } else {
+                mobileMenu.classList.toggle('hidden');
+            }
+        }
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(false));
+        });
+
+        /* ---------- Scroll Reveal Observer ---------- */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* ---------- 2. Hero Stat Counters Animation ---------- */
+        function animateCounters() {
+            document.querySelectorAll('.counter').forEach(el => {
+                const target = parseInt(el.dataset.target, 10);
+                const suffix = el.dataset.suffix || '';
+                let current = 0;
+                const step = Math.max(1, Math.ceil(target / 35));
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    el.textContent = current + suffix;
+                }, 28);
+            });
+        }
+
+        /* ---------- 3. Pollution Analytics Dashboard (Chart.js) ---------- */
+        function getChartColors() {
+            const dark = htmlEl.classList.contains('dark');
+            return {
+                text: dark ? '#cbd5e1' : '#334155',
+                grid: dark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(15, 23, 42, 0.08)',
+                border: dark ? '#0f172a' : '#ffffff'
+            };
+        }
+
+        function renderAnalyticsChart(tab) {
+            currentChartTab = tab;
+            const ctx = document.getElementById('analyticsChart').getContext('2d');
+            const c = getChartColors();
+            const titleEl = document.getElementById('chartTitle');
+            const subEl = document.getElementById('chartSubtitle');
+
+            if (analyticsChart) analyticsChart.destroy();
+
+            if (tab === 'composition') {
+                titleEl.textContent = 'Municipal Waste Composition (%)';
+                subEl.textContent = 'Representative urban Indian smart-city waste profile (e.g., Mysuru Ward benchmark)';
+                analyticsChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Organic / Wet (46%)', 'Paper & Cardboard (17%)', 'Plastic (12%)', 'Glass & Metal (10%)', 'E-Waste & Hazardous (15%)'],
+                        datasets: [{
+                            data: [46, 17, 12, 10, 15],
+                            backgroundColor: ['#059669', '#0284c7', '#f59e0b', '#64748b', '#9333ea'],
+                            borderWidth: 3,
+                            borderColor: c.border,
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '60%',
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: c.text, padding: 14, usePointStyle: true, font: { family: 'Inter', size: 12, weight: '600' } }
+                            }
+                        }
+                    }
+                });
+            } else if (tab === 'trends') {
+                titleEl.textContent = 'Air & Water Pollution Trends (2020–2026)';
+                subEl.textContent = 'Tracked urban averages: PM2.5 (µg/m³), NO₂ (ppb), and Water Turbidity (NTU)';
+                analyticsChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+                        datasets: [
+                            {
+                                label: 'PM2.5 (µg/m³)',
+                                data: [42, 48, 51, 46, 39, 34, 29],
+                                borderColor: '#e11d48',
+                                backgroundColor: 'rgba(225, 29, 72, 0.12)',
+                                tension: 0.35,
+                                fill: true,
+                                pointRadius: 4
+                            },
+                            {
+                                label: 'NO₂ (ppb)',
+                                data: [28, 32, 34, 30, 26, 23, 19],
+                                borderColor: '#f59e0b',
+                                backgroundColor: 'rgba(245, 158, 11, 0.08)',
+                                tension: 0.35,
+                                fill: false,
+                                pointRadius: 4
+                            },
+                            {
+                                label: 'Water Turbidity (NTU)',
+                                data: [14, 15, 13, 11, 9, 7.5, 6.2],
+                                borderColor: '#0284c7',
+                                backgroundColor: 'rgba(2, 132, 199, 0.08)',
+                                tension: 0.35,
+                                fill: false,
+                                pointRadius: 4
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: c.text, usePointStyle: true, font: { family: 'Inter', size: 12, weight: '600' } } }
+                        },
+                        scales: {
+                            x: { ticks: { color: c.text }, grid: { color: c.grid } },
+                            y: { beginAtZero: true, ticks: { color: c.text }, grid: { color: c.grid } }
+                        }
+                    }
+                });
+            } else {
+                titleEl.textContent = 'Waste Diversion Impact (%)';
+                subEl.textContent = 'Progress shifting urban waste away from landfills toward recycling & composting';
+                analyticsChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['2020', '2022', '2024', '2026 Goal'],
+                        datasets: [
+                            { label: 'Landfill', data: [58, 44, 28, 15], backgroundColor: '#64748b', borderRadius: 6 },
+                            { label: 'Recycled', data: [18, 24, 32, 39], backgroundColor: '#0284c7', borderRadius: 6 },
+                            { label: 'Composted', data: [24, 32, 40, 46], backgroundColor: '#10b981', borderRadius: 6 }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: c.text, usePointStyle: true, font: { family: 'Inter', size: 12, weight: '600' } } }
+                        },
+                        scales: {
+                            x: { stacked: true, ticks: { color: c.text }, grid: { color: c.grid } },
+                            y: { stacked: true, max: 100, ticks: { color: c.text, callback: v => v + '%' }, grid: { color: c.grid } }
+                        }
+                    }
+                });
+            }
+        }
+
+        function switchChartTab(tab) {
+            document.querySelectorAll('.chart-tab-btn').forEach(btn => {
+                if (btn.dataset.chartTab === tab) {
+                    btn.className = 'chart-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emeraldDeep text-white shadow-sm';
+                } else {
+                    btn.className = 'chart-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800';
+                }
+            });
+            renderAnalyticsChart(tab);
+        }
+
+        /* ---------- 4. Smart Waste Segregation Guide (12+ items) ---------- */
+        const wasteItems = [
+            { name: "Food Scraps & Fruit Peels", cat: "Wet/Organic", bin: "Green Bin", color: "emerald", icon: "fa-apple-whole", rule: "Drain excess liquid and place directly in green wet-waste bin or home composter.", impact: "Decomposes in 2–4 weeks; turns into compost instead of landfill methane." },
+            { name: "Tea Leaves & Coffee Grounds", cat: "Wet/Organic", bin: "Green Bin", color: "emerald", icon: "fa-mug-hot", rule: "Dispose loose without plastic tea bags.", impact: "Rich in nitrogen; accelerates garden soil enrichment." },
+            { name: "Garden Leaves & Twigs", cat: "Wet/Organic", bin: "Green Bin", color: "emerald", icon: "fa-leaf", rule: "Bundle separately or shred for mulch/compost. Never burn.", impact: "Open leaf burning spikes local PM2.5 pollution." },
+            { name: "Milk Cartons (Tetra Pak)", cat: "Dry/Recyclable", bin: "Blue Bin", color: "sky", icon: "fa-box-open", rule: "Rinse thoroughly, dry, and flatten before placing in blue bin.", impact: "Recycled into roofing sheets, pulp boards, and eco-benches." },
+            { name: "Glass Bottles & Jars", cat: "Dry/Recyclable", bin: "Blue Bin", color: "sky", icon: "fa-wine-bottle", rule: "Rinse clean and remove metal caps separately.", impact: "100% infinitely recyclable without losing purity." },
+            { name: "Cardboard & Paper Boxes", cat: "Dry/Recyclable", bin: "Blue Bin", color: "sky", icon: "fa-boxes-stacked", rule: "Flatten boxes and remove plastic tape; keep dry.", impact: "Saves trees and cuts papermaking water usage by 50%." },
+            { name: "Plastic Food Wrappers", cat: "Dry/Recyclable", bin: "Blue Bin", color: "sky", icon: "fa-bag-shopping", rule: "Clean dry multi-layer plastic for authorized dry-waste collection.", impact: "Prevents clogging of urban stormwater drains." },
+            { name: "Styrofoam (Thermocol)", cat: "Dry/Recyclable", bin: "Blue Bin (Special)", color: "sky", icon: "fa-cubes", rule: "Keep clean and bundle for dry-waste aggregation centers.", impact: "Takes 500+ years to degrade if dumped in landfills." },
+            { name: "Old Smartphones & Chargers", cat: "E-Waste", bin: "Purple E-Waste Bin", color: "purple", icon: "fa-mobile-screen-button", rule: "Wipe personal data and drop at certified e-waste center.", impact: "Recovers copper, gold, and prevents lead/mercury leaching." },
+            { name: "AA / Lithium Batteries", cat: "Hazardous", bin: "Red Bin / Drop-off", color: "rose", icon: "fa-battery-half", rule: "Tape terminals and store for hazardous waste pickup.", impact: "Prevents heavy metal contamination of groundwater." },
+            { name: "Paint Cans & Solvents", cat: "Hazardous", bin: "Red Bin", color: "rose", icon: "fa-fill-drip", rule: "Keep tightly sealed; never pour down sinks or drains.", impact: "Protects sewage treatment microbes and local rivers." },
+            { name: "Expired Medicines", cat: "Medical/Sanitary", bin: "Black/Red Pharmacy Bin", color: "slate", icon: "fa-pills", rule: "Return to pharmacy take-back programs or wrap securely.", impact: "Prevents antibiotic resistance in aquatic ecosystems." },
+            { name: "Used Bandages & Sanitary", cat: "Medical/Sanitary", bin: "Black / Red Wrapper", color: "slate", icon: "fa-kit-medical", rule: "Wrap securely in newspaper with a visible red dot mark.", impact: "Protects sanitation workers from biohazard exposure." }
+        ];
+
+        const catBadgeMap = {
+            emerald: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
+            sky: "bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 border-sky-200 dark:border-sky-800",
+            purple: "bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300 border-purple-200 dark:border-purple-800",
+            rose: "bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300 border-rose-200 dark:border-rose-800",
+            slate: "bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-600"
+        };
+
+        let activeWasteCat = 'All';
+        function renderWasteGrid() {
+            const q = document.getElementById('wasteSearch').value.toLowerCase().trim();
+            const grid = document.getElementById('wasteGrid');
+            const filtered = wasteItems.filter(item => {
+                const matchCat = activeWasteCat === 'All' || item.cat === activeWasteCat;
+                const matchQ = !q || item.name.toLowerCase().includes(q) || item.bin.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q) || item.rule.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500">No items found for "${q}". Try searching "battery", "milk", or "medicine".</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-emerald-900/10 dark:border-slate-800 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${catBadgeMap[item.color]}">
+                                <i class="fa-solid ${item.icon} text-base"></i>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg border text-[10px] font-bold uppercase ${catBadgeMap[item.color]}">${item.cat}</span>
+                        </div>
+                        <h4 class="font-display font-bold text-base mb-1.5">${item.name}</h4>
+                        <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-3">${item.rule}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-1.5">
+                        <div class="text-[11px] font-bold text-emeraldDeep dark:text-limeMint flex items-center gap-1.5">
+                            <i class="fa-solid fa-dumpster"></i> Bin: ${item.bin}
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400"><strong class="text-slate-700 dark:text-slate-300">Impact:</strong> ${item.impact}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        document.querySelectorAll('.waste-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeWasteCat = btn.dataset.cat;
+                document.querySelectorAll('.waste-pill').forEach(p => p.classList.remove('ring-2', 'ring-offset-1', 'ring-emeraldDeep', 'dark:ring-limeMint'));
+                btn.classList.add('ring-2', 'ring-offset-1', 'ring-emeraldDeep', 'dark:ring-limeMint');
+                renderWasteGrid();
+            });
+        });
+        document.getElementById('wasteSearch').addEventListener('input', renderWasteGrid);
+
+        /* ---------- 5. Waste & Carbon Footprint Calculator ---------- */
+        const calcHousehold = document.getElementById('calcHousehold');
+        const calcPlastic = document.getElementById('calcPlastic');
+        const calcFood = document.getElementById('calcFood');
+        const calcEwaste = document.getElementById('calcEwaste');
+        const foodLabels = ['', 'Minimal', 'Low', 'Moderate', 'High', 'Very High'];
+
+        function updateCalculator() {
+            const hh = parseInt(calcHousehold.value, 10);
+            const plastic = parseInt(calcPlastic.value, 10);
+            const food = parseInt(calcFood.value, 10);
+            const ewaste = calcEwaste.value;
+
+            document.getElementById('valHousehold').textContent = `${hh} ${hh === 1 ? 'person' : 'people'}`;
+            document.getElementById('valPlastic').textContent = `${plastic} items`;
+            document.getElementById('valFood').textContent = foodLabels[food];
+
+            const ewastePenalty = ewaste === 'trash' ? 95 : (ewaste === 'store' ? 20 : 0);
+            const annualWasteKg = Math.round((hh * 110) + (plastic * 52 * 0.14) + (food * 42) + (ewaste === 'trash' ? 18 : 0));
+            const annualCo2 = Math.round((annualWasteKg * 0.58) + (plastic * 52 * 0.08) + ewastePenalty);
+            const treesNeeded = Math.max(1, Math.ceil(annualCo2 / 21));
+
+            document.getElementById('outWasteKg').textContent = annualWasteKg.toLocaleString();
+            document.getElementById('outCo2').textContent = annualCo2.toLocaleString();
+            document.getElementById('outTrees').textContent = treesNeeded;
+
+            const badge = document.getElementById('outRatingBadge');
+            const tips = [];
+            if (annualCo2 < 320) {
+                badge.innerHTML = `<i class="fa-solid fa-award text-limeMint"></i> Low Eco-Footprint (Leader)`;
+            } else if (annualCo2 < 650) {
+                badge.innerHTML = `<i class="fa-solid fa-seedling text-amber-300"></i> Moderate Eco-Footprint`;
+            } else {
+                badge.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-300"></i> High Footprint — Action Recommended`;
+            }
+
+            if (plastic > 8) tips.push('Replace single-use bags & bottles with cloth totes and steel flasks.');
+            if (food >= 3) tips.push('Start a small kitchen compost bin to divert organic waste from landfills.');
+            if (ewaste !== 'recycle') tips.push('Drop old electronics at certified e-waste drives instead of mixing with trash.');
+            if (tips.length === 0) tips.push('Great habits! Share your zero-waste routine with your ward or campus.');
+
+            document.getElementById('outTips').innerHTML = tips.map(t => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-limeMint mt-0.5"></i><span>${t}</span></li>`).join('');
+        }
+        [calcHousehold, calcPlastic, calcFood, calcEwaste].forEach(el => el.addEventListener('input', updateCalculator));
+
+        /* ---------- 6. Community Pledge Wall & Reports (localStorage) ---------- */
+        const defaultPledges = [
+            { name: "Ananya Rao", tags: ["Zero Single-Use Plastic", "Home Composting"], time: "Today" },
+            { name: "Karthik Gowda", tags: ["Proper E-Waste Drop-off"], time: "Yesterday" },
+            { name: "Dr. Meera Nair", tags: ["Public Transit / Carpool", "Home Composting"], time: "2 days ago" }
+        ];
+        const defaultReports = [
+            { type: "Illegal Dumping", location: "Mysuru Ward 14 — Main Cross", severity: "High", desc: "Construction debris and unsegregated plastic sacks dumped near stormwater drain.", time: "2 hrs ago" },
+            { type: "Open Burning", location: "Outer Ring Road Service Lane", severity: "Moderate", desc: "Dry leaves and packaging burned in the evening causing dense smoke.", time: "5 hrs ago" }
+        ];
+
+        function loadPledges() {
+            let stored = defaultPledges;
+            try {
+                stored = JSON.parse(localStorage.getItem('ecohealth_pledges') || 'null') || defaultPledges;
+            } catch (e) {
+                stored = defaultPledges;
+            }
+            const total = 1479 + stored.length;
+            document.getElementById('pledgeTotalCount').textContent = total.toLocaleString();
+            document.getElementById('heroPledgeStat').textContent = total.toLocaleString();
+            document.getElementById('pledgeFeed').innerHTML = stored.map(p => `
+                <div class="p-3 rounded-xl bg-sageBg dark:bg-slate-800 border border-emerald-900/5 dark:border-slate-700 flex items-center justify-between gap-2">
+                    <div>
+                        <span class="font-bold text-xs block">${p.name}</span>
+                        <span class="text-[11px] text-emerald-700 dark:text-limeMint">${p.tags.join(' • ')}</span>
+                    </div>
+                    <span class="text-[10px] text-slate-500 shrink-0">${p.time}</span>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('pledgeForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('pledgeName').value.trim();
+            const tags = [...document.querySelectorAll('input[name="commitment"]:checked')].map(el => el.value);
+            if (!name || tags.length === 0) {
+                showToast('Please enter your name and select at least one pledge.');
+                return;
+            }
+            let stored = defaultPledges.slice();
+            try {
+                stored = JSON.parse(localStorage.getItem('ecohealth_pledges') || 'null') || defaultPledges.slice();
+                stored.unshift({ name, tags, time: 'Just now' });
+                localStorage.setItem('ecohealth_pledges', JSON.stringify(stored));
+            } catch (err) {
+                // Fallback if localStorage is blocked
+            }
+            loadPledges();
+            e.target.reset();
+            showToast(`Thank you, ${name}! Your Eco-Pledge has been added.`);
+        });
+
+        function loadReports() {
+            let stored = defaultReports;
+            try {
+                stored = JSON.parse(localStorage.getItem('ecohealth_reports') || 'null') || defaultReports;
+            } catch (e) {
+                stored = defaultReports;
+            }
+            const sevColor = {
+                High: 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300',
+                Moderate: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+                Low: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+            };
+            document.getElementById('reportsFeed').innerHTML = stored.map(r => `
+                <div class="p-4 rounded-2xl bg-sageBg dark:bg-slate-800 border border-emerald-900/5 dark:border-slate-700">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${sevColor[r.severity] || sevColor.Moderate}">${r.severity} • ${r.type}</span>
+                        <span class="text-[10px] text-slate-500">${r.time}</span>
+                    </div>
+                    <h4 class="font-bold text-sm"><i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>${r.location}</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">${r.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        /* ---------- Report Modal ---------- */
+        const reportModal = document.getElementById('reportModal');
+        function openReportModal() {
+            reportModal.classList.remove('hidden');
+            reportModal.classList.add('flex');
+        }
+        function closeReportModal() {
+            reportModal.classList.add('hidden');
+            reportModal.classList.remove('flex');
+        }
+        document.getElementById('reportForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const report = {
+                type: document.getElementById('repType').value,
+                location: document.getElementById('repLocation').value.trim(),
+                severity: document.getElementById('repSeverity').value,
+                desc: document.getElementById('repDesc').value.trim(),
+                time: 'Just now'
+            };
+            try {
+                const stored = JSON.parse(localStorage.getItem('ecohealth_reports') || 'null') || defaultReports.slice();
+                stored.unshift(report);
+                localStorage.setItem('ecohealth_reports', JSON.stringify(stored));
+            } catch (err) {
+                // Fallback if localStorage is blocked
+            }
+            loadReports();
+            e.target.reset();
+            closeReportModal();
+            showToast('Pollution issue ticket logged successfully!');
+        });
+
+        /* ---------- 7. Interactive 5-Question Eco-IQ Quiz ---------- */
+        const quizQuestions = [
+            {
+                q: "Which bin color is standard for wet/organic biodegradable waste in Indian smart cities like Mysuru?",
+                options: ["Blue Bin", "Green Bin", "Red Bin", "Purple Bin"],
+                answer: 1,
+                explanation: "Green bins are designated for wet organic waste (food scraps, peels) so it can be composted efficiently."
+            },
+            {
+                q: "What toxic gas is primarily released when organic waste decomposes anaerobically in open landfills?",
+                options: ["Oxygen (O₂)", "Methane (CH₄)", "Argon (Ar)", "Helium (He)"],
+                answer: 1,
+                explanation: "Landfill methane is a potent greenhouse gas—over 25× stronger than CO₂ over a 100-year period."
+            },
+            {
+                q: "Roughly what percentage of all plastic ever produced globally has been recycled?",
+                options: ["~9%", "~35%", "~52%", "~78%"],
+                answer: 0,
+                explanation: "Only about 9% of global plastic waste is recycled; most ends up in landfills, incinerators, or the environment."
+            },
+            {
+                q: "Why should used AA or lithium batteries NEVER be thrown into regular household trash?",
+                options: ["They smell bad", "They leach heavy metals like lead & mercury into groundwater", "They attract insects", "They dissolve too fast"],
+                answer: 1,
+                explanation: "Batteries are hazardous waste and can contaminate soil and drinking water aquifers if dumped in landfills."
+            },
+            {
+                q: "Which UN Sustainable Development Goal (SDG) specifically focuses on Responsible Consumption and Production?",
+                options: ["SDG 3", "SDG 6", "SDG 12", "SDG 15"],
+                answer: 2,
+                explanation: "UN SDG 12 directly promotes sustainable waste reduction, recycling, and responsible resource management."
+            }
+        ];
+
+        let quizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuiz() {
+            const body = document.getElementById('quizBody');
+            const header = document.getElementById('quizHeader');
+
+            if (quizIdx >= quizQuestions.length) {
+                header.classList.add('hidden');
+                const pct = Math.round((quizScore / quizQuestions.length) * 100);
+                const badgeTitle = pct >= 80 ? "Eco-Champion!" : (pct >= 60 ? "Sustainability Advocate" : "Eco-Learner");
+                body.innerHTML = `
+                    <div class="text-center py-6">
+                        <div class="w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emeraldDeep dark:text-limeMint flex items-center justify-center mx-auto mb-4 text-3xl">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 text-emeraldDeep dark:text-limeMint text-xs font-bold uppercase">${badgeTitle}</span>
+                        <h3 class="font-display text-3xl font-extrabold mt-3">You scored ${quizScore} / ${quizQuestions.length} (${pct}%)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto mt-2 mb-6">
+                            Thank you for testing your Eco-IQ! Every small action in waste segregation and pollution prevention helps protect society.
+                        </p>
+                        <button type="button" onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-emeraldDeep hover:bg-tealDeep text-white font-bold text-sm shadow-md transition-colors">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Retake Quiz
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            header.classList.remove('hidden');
+            quizAnswered = false;
+            const current = quizQuestions[quizIdx];
+            document.getElementById('quizStepLabel').textContent = `Question ${quizIdx + 1} of ${quizQuestions.length}`;
+            document.getElementById('quizScoreLabel').textContent = `Score: ${quizScore}`;
+            document.getElementById('quizProgressBar').style.width = `${((quizIdx + 1) / quizQuestions.length) * 100}%`;
+
+            body.innerHTML = `
+                <h3 class="font-display text-lg sm:text-xl font-bold mb-5">${current.q}</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                    ${current.options.map((opt, i) => `
+                        <button type="button" onclick="selectAnswer(${i}, this)"
+                            class="quiz-opt text-left p-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-sageBg dark:bg-slate-800 hover:border-mintAccent text-sm font-medium transition-all">
+                            <span class="inline-block w-6 h-6 rounded-lg bg-white dark:bg-slate-700 text-center leading-6 text-xs font-bold mr-2">${String.fromCharCode(65 + i)}</span>
+                            ${opt}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="quizFeedback" class="hidden rounded-2xl p-4 text-sm mb-4"></div>
+                <div class="flex justify-end">
+                    <button id="quizNextBtn" type="button" onclick="nextQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-emeraldDeep hover:bg-tealDeep text-white font-bold text-sm transition-colors">
+                        ${quizIdx === quizQuestions.length - 1 ? 'See Results' : 'Next Question'} <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function selectAnswer(selectedIdx, btn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const current = quizQuestions[quizIdx];
+            const buttons = document.querySelectorAll('.quiz-opt');
+            const feedback = document.getElementById('quizFeedback');
+
+            buttons.forEach((b, i) => {
+                b.disabled = true;
+                if (i === current.answer) {
+                    b.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-900/40 text-emerald-900 dark:text-emerald-200 text-sm font-bold';
+                } else if (i === selectedIdx) {
+                    b.className = 'quiz-opt text-left p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-900/40 text-rose-900 dark:text-rose-200 text-sm font-bold';
+                }
+            });
+
+            if (selectedIdx === current.answer) {
+                quizScore++;
+                feedback.className = 'rounded-2xl p-4 text-xs sm:text-sm mb-4 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200';
+                feedback.innerHTML = `<strong><i class="fa-solid fa-circle-check mr-1"></i> Correct!</strong> ${current.explanation}`;
+            } else {
+                feedback.className = 'rounded-2xl p-4 text-xs sm:text-sm mb-4 bg-rose-50 dark:bg-rose-900/30 border border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200';
+                feedback.innerHTML = `<strong><i class="fa-solid fa-circle-xmark mr-1"></i> Not quite.</strong> ${current.explanation}`;
+            }
+            feedback.classList.remove('hidden');
+            document.getElementById('quizScoreLabel').textContent = `Score: ${quizScore}`;
+            document.getElementById('quizNextBtn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            quizIdx++;
+            renderQuiz();
+        }
+        function restartQuiz() {
+            quizIdx = 0;
+            quizScore = 0;
+            renderQuiz();
+        }
+
+        /* ---------- Initialize App on Load ---------- */
+        window.addEventListener('DOMContentLoaded', () => {
+            animateCounters();
+            renderAnalyticsChart('composition');
+            renderWasteGrid();
+            updateCalculator();
+            loadPledges();
+            loadReports();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
