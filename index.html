@@ -1311,5 +1311,19 @@
     </div>
   </div>
 </section>
+    <script>
+let areaSection = document.getElementById('area');
+let searchBox = document.createElement('input');
+searchBox.placeholder = 'Search area...';
+searchBox.style.cssText = 'padding:12px; width:260px; border-radius:25px; border:2px solid green; margin-top:15px; font-size:16px;';
+areaSection.querySelector('p').after(searchBox);
+searchBox.oninput = function() {
+  let value = searchBox.value.toLowerCase();
+  areaSection.querySelectorAll('h3').forEach(function(h) {
+    let card = h.parentElement;
+    card.style.display = h.textContent.toLowerCase().includes(value) ? 'block' : 'none';
+  });
+};
+</script>
 </body>
 </html>
